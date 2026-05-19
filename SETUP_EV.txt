@@ -1,0 +1,128 @@
+Snabbstartsguide - EV Battery Monitor
+
+Installation (5 minuter)
+
+Windows
+
+1. Öppna Command Prompt eller PowerShell
+2. Navigera till projektmappen:
+   ```
+   cd path\to\ev-battery-monitor-cli
+   ```
+3. Installera beroenden:
+   ```
+   pip install -r requirements.txt
+   ```
+4. Testa installation:
+   ```
+   python src/main.py --help
+   ```
+
+macOS / Linux
+
+1. Öppna Terminal
+2. Navigera till projektmappen:
+   ```bash
+   cd path/to/ev-battery-monitor-cli
+   ```
+3. Installera beroenden:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Testa installation:
+   ```bash
+   python src/main.py --help
+   ```
+
+Första körningen
+
+Steg 1: Generera testdata
+```bash
+python src/main.py generate --count 100
+```
+Detta skapar 100 simulerade telemetrimätningar i databasen.
+
+Steg 2: Visa status
+```bash
+python src/main.py status
+```
+Du bör se:
+- Aktuell spänning, ström, temperatur
+- State of Charge (SoC) och State of Health (SoH)
+- Uppskattad räckvidd
+- Rekommendationer
+
+Steg 3: Utforska data
+```bash
+python src/main.py history --limit 20
+```
+Visar de senaste 20 mätningarna.
+
+```bash
+python src/main.py statistics
+```
+Visar genomsnitt och statistik.
+
+Vanliga kommandon:
+
+    python src/main.py status
+    Se batteriets nuvarande hälsa och status.
+
+    python src/main.py history
+    Visa en lista på tidigare mätningar.
+
+    python src/main.py statistics
+    Visa snittvärden och annan statistik.
+
+    python src/main.py record
+    Lägg in en mätning manuellt (Volt, Temp, etc.).
+
+    python src/main.py analyze
+    Gör en djupare analys av batteriets skick.
+
+    python src/main.py generate --count 50
+    Skapa 50 test-mätningar automatiskt.
+
+    python src/main.py predict
+    Se hur långt man kan köra (räckvidd).
+
+    python src/main.py clear
+    Rensa databasen och börja om
+
+Kör tester
+
+```bash
+python -m pytest tests/ -v
+```
+
+Alla 46 tester bör passera.
+
+Felsökning
+
+"python: command not found"
+- **Windows**: Använd `python` eller `py` istället
+- **macOS/Linux**: Använd `python3` istället för `python`
+
+"ModuleNotFoundError: No module named 'click'"
+- Installera beroenden igen:
+  ```bash
+  pip install -r requirements.txt
+  ```
+
+Databasen är låst
+- Radera och skapa ny:
+  ```bash
+  rm data/battery.db
+  python src/main.py status
+  ```
+
+Nästa steg
+
+1. Läs `README.md` för detaljerad dokumentation
+2. Utforska källkoden i `src/`
+3. Kör tester för att förstå funktionaliteten
+4. Experimentera med olika kommandon
+
+---
+
+OBS: Använd `python src/main.py help` för att se alla kommandon direkt i terminalen.
